@@ -1,0 +1,81 @@
+<!-- TO-DO -->
+
+<!--
+    Author: Eddy Hernandez
+    CS20 Final Project: Barnum & Noble
+    login.html - builds the login page
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="barnum&noble, bookstore, books, shopping">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="header.css">
+  <script src="script.js" defer></script>
+
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      color: var(--dusty-taupe);
+      background-color: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- header -->
+  <header class="site-header">
+    <p class="site-title"><a href="index.html">Barnum & Noble</a></p>
+    <button class="menu-toggle" type="button">
+      <span class="menu-toggle__bar"></span>
+      <span class="menu-toggle__bar"></span>
+      <span class="menu-toggle__bar"></span>
+    </button>
+  </header>
+
+  <div class="menu-overlay"></div>
+
+  <!-- hamburger menu -->
+  <nav class="menu-panel" id="menu-panel">
+    <div class="menu-panel__top">
+      <button class="menu-close" type="button">&times;</button>
+    </div>
+    <ul class="menu-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="browse.html">Browse Books</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="account.html">My Account</a></li>
+      <li><a href="signup.html">Register/Login</a></li>
+    </ul>
+  </nav>
+
+  <main class="signup-page">
+    <h1>Login</h1>
+  </main>
+
+  <!-- footer (same on every page) -->
+        <footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-col">
+            <a href="index.html" class="logo" style="font-family: 'Poppins', 'Arial Black', sans-serif; font-weight: 900;">Barnum &amp; Noble</a>
+            <p>An independent neighborhood bookstore in Medford with hand-picked new and used books, staff recommendations, and quiet corners to read in.</p>
+        </div>
+        <div class="footer-col">
+            <h2>Visit</h2>
+            <p>145 Main Street<br>Medford, MA 02155</p>
+            <p>Mon - Sat: 10 am - 8 pm<br>Sun: 11 am - 6 pm</p>
+        </div>
+        <div class="footer-col">
+            <h2>Get in touch</h2>
+            <p>(123) 456-7890<br><a href="mailto:hello@barnumandnoble.com">hello@barnumandnoble.com</a></p>
+        </div>
+    </div>
+    <p class="copyright">&copy; <span id="year">2026</span> Barnum &amp; Noble</p>
+</footer>
+</body>
+</html>
