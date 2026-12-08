@@ -1,0 +1,699 @@
+/*
+    CS20 Final Project: Barnum & Noble
+    books.css: styles for the Browse Books, Book Details and Cart pages
+*/
+
+body {
+  font-family: "Times New Roman", Times, serif;
+  color: var(--dusty-taupe);
+  background-color: #ffffff;
+}
+
+.books-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px) clamp(16px, 5vw, 48px) 64px;
+}
+
+.books-page h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 700;
+  text-align: center;
+  color: var(--dusty-taupe);
+}
+
+.books-page h2 {
+  color: var(--dusty-taupe);
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+}
+
+.page-intro {
+  max-width: 640px;
+  margin: 0 auto 32px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.books-page form {
+  width: auto;
+  margin: 0;
+}
+
+/* shared buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--off-white);
+  background-color: var(--celadon);
+  border: 2px solid var(--dusty-taupe);
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--light-blue);
+  color: var(--off-white);
+}
+
+/* quieter button for remove and update" */
+.btn-light {
+  color: var(--dusty-taupe);
+  background-color: var(--off-white);
+}
+
+.btn-light:hover,
+.btn-light:focus-visible {
+  color: var(--off-white);
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* message boxes for adding to cart or errors */
+.notice {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  padding: 14px 18px;
+  border: 2px solid var(--light-blue);
+  border-radius: 8px;
+  background-color: #f2f8f8;
+  color: var(--dusty-taupe);
+}
+
+.notice.error {
+  border-color: var(--smoky-rose);
+  background-color: #fbf1f2;
+}
+
+/* browse controls for search box and filters */
+.browse-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 24px;
+  padding: clamp(16px, 3vw, 24px);
+  margin-bottom: 28px;
+  background-color: var(--off-white);
+  border: 2px solid var(--dusty-taupe);
+  border-radius: 12px;
+}
+
+.search-form {
+  flex: 1 1 320px;
+  display: flex;
+  gap: 10px;
+}
+
+.browse-controls label,
+.filter-group legend {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.search-form .field {
+  flex: 1;
+}
+
+.browse-controls input[type="search"],
+.browse-controls select {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--dusty-taupe);
+  background-color: #ffffff;
+  border: 2px solid var(--dusty-taupe);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.browse-controls input:focus,
+.browse-controls select:focus {
+  outline: none;
+  border-color: var(--light-blue);
+  box-shadow: 0 0 0 3px var(--light-blue);
+}
+
+/* type filter shown as pill buttons (radio buttons underneath) */
+.filter-group {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pills input {
+  position: absolute;
+  opacity: 0;
+}
+
+.pills label {
+  margin: 0;
+  padding: 9px 16px;
+  font-weight: 400;
+  border: 2px solid var(--dusty-taupe);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pills input:checked + label {
+  color: var(--off-white);
+  background-color: var(--light-blue);
+  border-color: var(--light-blue);
+}
+
+.pills input:focus-visible + label {
+  box-shadow: 0 0 0 3px var(--light-blue);
+}
+
+.genre-filter {
+  flex: 0 1 220px;
+}
+
+.result-count {
+  margin: 0 0 16px;
+  font-style: italic;
+}
+
+/* book cards styling */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--off-white);
+  border: 2px solid var(--dusty-taupe);
+  border-radius: 12px;
+  overflow: hidden;
+  color: var(--dusty-taupe);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.book-card:hover,
+.book-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(95, 84, 73, 0.2);
+  color: var(--dusty-taupe);
+}
+
+/* cover from the Open Library API (the title shows instead if there is no cover) */
+.book-cover {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background-color: var(--light-teal);
+  border-bottom: 2px solid var(--dusty-taupe);
+}
+
+.book-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--dusty-taupe);
+}
+
+/* the cover and text are one link to the details page */
+.book-card-link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: var(--dusty-taupe);
+  text-decoration: none;
+}
+
+.book-card-link:hover {
+  color: var(--dusty-taupe);
+}
+
+/* "add to cart" button at the bottom of each card */
+.books-page .card-cart-form {
+  margin: 0;
+  padding: 0 14px 14px;
+}
+
+.card-cart-form .btn {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+}
+
+.book-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 16px;
+}
+
+.book-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  color: var(--stone-brown);
+}
+
+.book-card .author {
+  margin: 0;
+  font-style: italic;
+}
+
+.book-card .price {
+  margin-top: auto;
+  padding-top: 6px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--stone-brown);
+}
+
+/* small label for type (textbook / casual reading / genre) */
+.tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  color: var(--off-white);
+  background-color: var(--light-blue);
+  border-radius: 999px;
+}
+
+.tag.genre {
+  color: var(--dusty-taupe);
+  background-color: var(--light-teal);
+  border: 1px solid var(--dusty-taupe);
+}
+
+.empty-state {
+  padding: 24px;
+  text-align: center;
+  background-color: var(--light-teal);
+  border-radius: 12px;
+}
+
+/* styling for book details page */
+.back-button {
+  margin-bottom: 20px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--dusty-taupe);
+  font-weight: 700;
+}
+
+.book-detail {
+  display: flex;
+  gap: clamp(24px, 5vw, 48px);
+  align-items: flex-start;
+  padding: clamp(20px, 4vw, 36px);
+  background-color: var(--off-white);
+  border: 2px solid var(--dusty-taupe);
+  border-radius: 12px;
+}
+
+.book-detail .book-cover {
+  flex: 0 0 clamp(160px, 28vw, 280px);
+  border: 2px solid var(--dusty-taupe);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.book-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-info h1 {
+  margin: 0 0 6px;
+  text-align: left;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+
+.book-info .author {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.book-info .author a {
+  color: var(--dusty-taupe);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.big-price {
+  margin: 0 0 4px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--stone-brown);
+}
+
+.stock {
+  margin: 0 0 18px;
+}
+
+.stock.low {
+  color: var(--smoky-rose);
+  font-weight: 700;
+}
+
+.books-page .add-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.add-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.add-form select,
+.cart-table select {
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--dusty-taupe);
+  border: 2px solid var(--dusty-taupe);
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.description {
+  line-height: 1.6;
+}
+
+/* edition details from the open library api */
+.edition-info {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--light-blue);
+}
+
+.edition-info h2 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+}
+
+.edition-info dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+}
+
+.edition-info dt {
+  font-weight: 700;
+}
+
+.edition-info dd {
+  margin: 0;
+}
+
+.source-note {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* rows for more by this author / in this genre */
+.recommendations {
+  margin-top: 40px;
+}
+
+.recommendations h2 {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--light-blue);
+}
+
+.recommendations .see-all {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--dusty-taupe);
+  font-weight: 700;
+}
+
+/* cart page */
+.cart-box {
+  padding: clamp(16px, 4vw, 32px);
+  background-color: var(--off-white);
+  border: 2px solid var(--dusty-taupe);
+  border-radius: 12px;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cart-table th {
+  padding: 10px 8px;
+  text-align: left;
+  color: var(--off-white);
+  background-color: var(--light-blue);
+}
+
+.cart-table th:first-child {
+  border-top-left-radius: 8px;
+}
+
+.cart-table th:last-child {
+  border-top-right-radius: 8px;
+}
+
+.cart-table td {
+  padding: 14px 8px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--light-teal);
+}
+
+.cart-book {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cart-book .book-cover {
+  flex: 0 0 56px;
+  border: 1px solid var(--dusty-taupe);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cart-book .cover-fallback {
+  font-size: 0.6rem;
+  padding: 4px;
+}
+
+.cart-book a {
+  color: var(--stone-brown);
+  font-weight: 700;
+}
+
+.cart-book .author {
+  margin: 2px 0 0;
+  font-style: italic;
+}
+
+.cart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.cart-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.pickup-note {
+  flex: 1 1 280px;
+  margin: 0;
+  padding: 16px;
+  background-color: var(--light-teal);
+  border-radius: 8px;
+}
+
+.totals {
+  flex: 0 1 300px;
+}
+
+.totals p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+
+.totals .grand {
+  padding-top: 8px;
+  border-top: 2px solid var(--dusty-taupe);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--stone-brown);
+}
+
+.totals .btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+
+/* responsiveness for small screens */
+@media (max-width: 700px) {
+  .book-detail {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .book-detail .book-cover {
+    flex-basis: auto;
+    width: min(240px, 70%);
+  }
+}
+
+@media (max-width: 600px) {
+  .book-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .search-form {
+    flex-basis: 100%;
+  }
+
+  .genre-filter {
+    flex-basis: 100%;
+  }
+
+  /* cart table becomes one card per book for responsiveness */
+  .cart-table thead {
+    display: none;
+  }
+
+  .cart-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--light-teal);
+  }
+
+  .cart-table td {
+    padding: 0;
+    border: none;
+  }
+
+  .cart-table td.book-cell {
+    grid-column: 1 / -1;
+  }
+
+  .cart-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+  }
+}
+
+/* styling for the order summary page */
+.order-summary {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  background-color: var(--off-white);
+  border: 2px solid var(--dusty-taupe);
+  border-radius: 12px;
+}
+
+.order-summary h2 {
+  margin-top: 0;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.order-items {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.order-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--light-teal);
+}
+
+.order-items .item-name {
+  color: var(--stone-brown);
+}
+
+.happy-reading {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--smoky-rose);
+}
+
+.order-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .order-summary {
+    padding: 20px 16px;
+  }
+}
