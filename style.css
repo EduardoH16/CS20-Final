@@ -323,7 +323,7 @@ nav:not(.menu-panel) a:hover {
 
 /* footer (fixed page element) */
 .site-footer {
-  background-color: #5f5449;
+  background-color: var(--dusty-taupe);
   color: #FFFFFF;
   padding: 30px 20px 15px;
 }
@@ -367,7 +367,7 @@ nav:not(.menu-panel) a:hover {
   max-width: 1100px;
   margin: 0 auto;
   padding-top: 12px;
-  border-top: 1px solid #FFC5D3;
+  border-top: 1px solid var(--light-blue);
   text-align: center;
   font-size: 0.85em;
 }
