@@ -18,7 +18,7 @@
   <style>
     body {
       font-family: "Times New Roman", Times, serif;
-      color: var(--stone-brown);
+      color: var(--dusty-taupe);
       background-color: #ffffff;
     }
 
@@ -33,7 +33,100 @@
       font-size: clamp(2rem, 6vw, 3rem);
       font-weight: 700;
       text-align: center;
-      color: var(--stone-brown);
+      color: var(--dusty-taupe);
+    }
+
+    /* sign-up card */
+    .signup-card {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 40px);
+      background-color: var(--off-white);
+      border: 2px solid var(--dusty-taupe);
+      border-radius: 12px;
+      box-sizing: border-box;
+    }
+
+    .signup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .name-row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .name-row .form-field {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dusty-taupe);
+    }
+
+    .form-field input {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--dusty-taupe);
+      background-color: #ffffff;
+      border: 2px solid var(--dusty-taupe);
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    .form-field input:focus {
+      outline: none;
+      border-color: var(--light-blue);
+      box-shadow: 0 0 0 3px var(--light-blue);
+    }
+
+    .signup-button {
+      margin-top: 8px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--off-white);
+      background-color: var(--celadon);
+      border: 2px solid var(--dusty-taupe);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .signup-button:hover,
+    .signup-button:focus-visible {
+      background-color: var(--light-blue);
+    }
+
+    .signup-login-link {
+      margin: 20px 0 0;
+      text-align: center;
+    }
+
+    .signup-login-link a {
+      color: var(--dusty-taupe);
+      font-weight: 700;
+    }
+
+    @media (max-width: 480px) {
+      .name-row {
+        flex-direction: column;
+        gap: 20px;
+      }
     }
   </style>
 </head>
@@ -66,10 +159,37 @@
     </ul>
   </nav>
 
-  <main class="faq-page">
+  <main class="signup-page">
     <h1>Sign Up</h1>
 
-    
+    <div class="signup-card">
+      <form class="signup-form" onsubmit="">
+        <div class="name-row">
+          <div class="form-field">
+            <label for="first-name">First name</label>
+            <input type="text" id="first-name" name="first-name" autocomplete="given-name">
+          </div>
+          <div class="form-field">
+            <label for="last-name">Last name</label>
+            <input type="text" id="last-name" name="last-name" autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email">
+        </div>
+
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="new-password">
+        </div>
+
+        <button type="submit" class="signup-button">Create Account</button>
+      </form>
+
+      <p class="signup-login-link">Already have an account? <a href="signup.html">Log in</a></p>
+    </div>
   </main>
   <!-- footer (same on every page) -->
         <footer class="site-footer">
