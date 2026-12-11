@@ -73,18 +73,13 @@
             }
             $_SESSION["last_order"] = $order;
             $_SESSION["cart"] = array();
+            $conn->close();
+            header("Location: order_summary.php");   //only checkout should go to the order summary page
+            exit;
         }
-
         $conn->close();
-        header("Location: order_summary.php");   // order summary page
+        header("Location: cart.php"); // redirect so that refreshing the page will not submit the form again
         exit;
-    }
-
-    // the order summary after checkout, shown once
-    $order = null;
-    if (isset($_SESSION["last_order"])) {
-        $order = $_SESSION["last_order"];
-        unset($_SESSION["last_order"]);
     }
 
     // the message from the last action, shown once
@@ -164,38 +159,6 @@
             echo "<p class='notice" . ($message["type"] == "error" ? " error" : "") . "'>" . htmlspecialchars($message["text"]) . "</p>";
     ?>
 
-<?php if ($order) { ?>
-    <!-- order summary after checkout -->
-    <section class="order-summary">
-      <h2>Thanks for your order!</h2>
-      <p>Here is a summary of your order:</p>
-      <ul class="order-items">
-      <?php
-          $orderSubtotal = 0;
-          foreach ($order as $item) {
-              $lineTotal = $item["price"] * $item["quantity"];
-              $orderSubtotal += $lineTotal;
-              echo "<li><span class='item-name'><strong>" . htmlspecialchars($item["title"]) . "</strong> by " .
-                   htmlspecialchars($item["author"]);
-              if ($item["quantity"] > 1)
-                  echo " &times; " . $item["quantity"];
-              echo "</span><span>$" . number_format($lineTotal, 2) . "</span></li>";
-          }
-          $orderTax = $orderSubtotal * 0.0625;
-      ?>
-      </ul>
-      <div class="totals">
-        <p><span>Subtotal</span><span>$<?php echo number_format($orderSubtotal, 2); ?></span></p>
-        <p><span>Tax (6.25%)</span><span>$<?php echo number_format($orderTax, 2); ?></span></p>
-        <p class="grand"><span>Total</span><span>$<?php echo number_format($orderSubtotal + $orderTax, 2); ?></span></p>
-      </div>
-      <p class="pickup-note"><strong>Pickup:</strong> your books will be at the front desk at 145 Main Street, Medford.
-        You pay when you pick them up.</p>
-      <p class="happy-reading">Happy reading!</p>
-      <div class="order-buttons">
-        <a href="browse.php" class="btn">Keep browsing</a>
-      </div>
-    </section>
 <?php if (count($items) == 0) { ?>
     <div class="empty-state">
       <p>Your cart is empty.</p>
