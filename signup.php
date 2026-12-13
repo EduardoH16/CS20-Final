@@ -219,10 +219,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
     <ul class="menu-list">
       <li><a href="index.html">Home</a></li>
-      <li><a href="browse.html">Browse Books</a></li>
+      <li><a href="browse.php">Browse Books</a></li>
       <li><a href="events.html">Events</a></li>
-      <li><a href="cart.html">Cart</a></li>
-      <li><a href="account.html">My Account</a></li>
+      <li><a href="cart.php">Cart</a></li>
+      <li><a href="account.php">My Account</a></li>
       <?php include 'auth_link.php'; ?>
     </ul>
   </nav>

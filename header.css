@@ -66,6 +66,28 @@ body.menu-open {
   border-radius: 4px;
 }
 
+/* elephant logo: sits inside the title link */
+.site-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px; /* space between text and the logo */
+}
+
+.site-title a::after {
+  content: "";
+  flex-shrink: 0;
+  position: relative;
+  top: -5px; /* nudge: negative = up, positive = down */
+  height: calc(var(--header-height) - 16px); /* fits inside the header */
+  aspect-ratio: 1 / 1; /* change to the image's width / height if it isn't square */
+  background: url("images/barnum-noblelogo.png") center / contain no-repeat;
+  transition: transform 0.2s ease;
+}
+
+.site-title a:hover::after {
+  transform: scale(1.08);
+}
+
 /* closed hamburger menu styling */
 
 .menu-toggle {
