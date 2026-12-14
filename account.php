@@ -211,9 +211,9 @@ if (isset($_SESSION['user_id'])) {
       <button class="menu-close" type="button">&times;</button>
     </div>
     <ul class="menu-list">
-      <li><a href="index.html">Home</a></li>
+      <li><a href="index.php">Home</a></li>
       <li><a href="browse.php">Browse Books</a></li>
-      <li><a href="events.html">Events</a></li>
+      <li><a href="events.php">Events</a></li>
       <li><a href="cart.php">Cart</a></li>
       <li><a href="account.php">My Account</a></li>
       <?php include 'auth_link.php'; ?>
