@@ -36,7 +36,7 @@
             }
             /* menu cards built by card.js */
             .card-grid {
-                display: flex;
+                display: flex; 
                 flex-wrap: wrap;
                 justify-content: center;
             }
@@ -122,8 +122,8 @@
       <li><a href="browse.php">Browse Books</a></li>
       <li><a href="events.php">Events</a></li>
       <li><a href="cart.php">Cart</a></li>
-      <li><a href="account.html">My Account</a></li>
-      <li><a href="signup.html">Register/Login</a></li>
+      <li><a href="account.php">My Account</a></li>
+      <?php include 'auth_link.php'; ?>
     </ul>
   </nav>
         <div class="hero">
@@ -145,7 +145,7 @@
             </div>
             <a href="browse.php" class="More">View more books</a>
         </div>
-
+        
         <div class="section3">
             <h2>Thirsty for Knowledge?</h2>
             <a href="browse.php" class="More">Click here to browse our collections</a>
@@ -171,10 +171,10 @@
     </div>
     <p class="copyright">&copy; <span id="year">2026</span> Barnum &amp; Noble</p>
     </footer>
-
+        
     <!-- for featured books, book_card.js must load before featured.js -->
     <script src="book_card.js"></script>
     <script src="featured.js"></script>
-
+    
 </body>
 </html>
