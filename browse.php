@@ -2,6 +2,7 @@
     // CS20 Final Project: Barnum & Noble
     // Author: Natalie Arai
     // browse.php: borwse books page with a search box + type and genre filters
+    session_start();
     include 'db.php';
 
     // list of genres for the genre filter from the database

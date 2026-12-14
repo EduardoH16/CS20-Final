@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!--
     Author: Ishaan Srivastava
     CS20 Final Project: Barnum & Noble

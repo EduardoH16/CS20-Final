@@ -1,4 +1,5 @@
 <?php
+    session_start();
     include 'db.php';
 
 // Outputs e.g. 2026-12-13

@@ -2,6 +2,7 @@
     // CS20 Final Project: Barnum & Noble
     // Author: Natalie Arai
     // book.php: book details page for one book, chosen with a query string (book.php?id=4)
+    session_start();
     include 'db.php';
 
     $id = isset($_GET["id"]) ? intval($_GET["id"]) : 0;
@@ -144,7 +145,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-col">
-        <a href="index.cpp" class="logo" style="font-family: 'Poppins', 'Arial Black', sans-serif; font-weight: 900;">Barnum &amp; Noble</a>
+        <a href="index.php" class="logo" style="font-family: 'Poppins', 'Arial Black', sans-serif; font-weight: 900;">Barnum &amp; Noble</a>
         <p>An independent neighborhood bookstore in Medford with hand-picked new and used books, staff recommendations, and quiet corners to read in.</p>
       </div>
       <div class="footer-col">
