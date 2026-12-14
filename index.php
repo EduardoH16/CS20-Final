@@ -1,7 +1,7 @@
 <!--
     Author: Ishaan Srivastava
     CS20 Final Project: Barnum & Noble
-    index.html - builds the home page
+    index.php - builds the home page
 -->
 
 <!DOCTYPE html>
@@ -102,7 +102,7 @@
     <div class="wrapper">
         <!-- header -->
   <header class="site-header">
-    <p class="site-title"><a href="index.html">Barnum & Noble</a></p>
+    <p class="site-title"><a href="index.php">Barnum & Noble</a></p>
     <button class="menu-toggle" type="button">
       <span class="menu-toggle__bar"></span>
       <span class="menu-toggle__bar"></span>
@@ -118,7 +118,7 @@
       <button class="menu-close" type="button">&times;</button>
     </div>
     <ul class="menu-list">
-      <li><a href="index.html">Home</a></li>
+      <li><a href="index.php">Home</a></li>
       <li><a href="browse.php">Browse Books</a></li>
       <li><a href="events.php">Events</a></li>
       <li><a href="cart.php">Cart</a></li>
@@ -156,7 +156,7 @@
     <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-col">
-            <a href="index.html" class="logo" style="font-family: 'Poppins', 'Arial Black', sans-serif; font-weight: 900;">Barnum &amp; Noble</a>
+            <a href="index.php" class="logo" style="font-family: 'Poppins', 'Arial Black', sans-serif; font-weight: 900;">Barnum &amp; Noble</a>
             <p>An independent neighborhood bookstore in Medford with hand-picked new and used books, staff recommendations, and quiet corners to read in.</p>
         </div>
         <div class="footer-col">

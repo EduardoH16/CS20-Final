@@ -736,3 +736,19 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* search button lines up with the search box and is the same height */
+.search-form {
+  align-items: flex-end;
+}
+
+.browse-controls input[type="search"],
+.search-form .btn {
+  height: 46px;
+  box-sizing: border-box;
+}
+
+.search-form .btn {
+  padding-top: 0;
+  padding-bottom: 0;
+}
