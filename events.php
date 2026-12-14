@@ -1,9 +1,22 @@
-<!-- TO-DO -->
+<?php
+    include 'db.php';
+
+// Outputs e.g. 2026-12-13
+    
+
+    $result = $conn->query("SELECT * FROM events ORDER BY event_date ASC");
+
+    if (!$result) {
+        die("Database query failed: " . $conn->error);
+    }
+
+    $conn->close();
+?>
 
 <!--
-    Author: 
+    Author: Ishaan Srivastava
     CS20 Final Project: Barnum & Noble
-    events.html - builds the Events page
+    events.php - builds the Events page
 -->
 
 <!DOCTYPE html>
@@ -49,6 +62,15 @@
     .event-header .More {
       margin-top: 15px;
     }
+    /* @media (max-width: 738px) {
+      .event {
+        display: flex;
+        flex-direction: column;
+      }
+      .event-header .More {
+        flex-order: 1;
+      }
+    } */
   </style>
 </head>
 
@@ -73,7 +95,7 @@
     <ul class="menu-list">
       <li><a href="index.html">Home</a></li>
       <li><a href="browse.html">Browse Books</a></li>
-      <li><a href="events.html">Events</a></li>
+      <li><a href="events.php">Events</a></li>
       <li><a href="cart.html">Cart</a></li>
       <li><a href="account.html">My Account</a></li>
       <li><a href="signup.html">Register/Login</a></li>
@@ -85,54 +107,45 @@
     <h1>Events</h1>
     <h2>Check out some of our awesome upcoming events below!</h2>
     <div class="section4">
-    <div class="event">
-      <div class="event-header">
-        <h2>Example event</h2>
-        <a href="events.html" class="More">Register</a>
-      </div>
-    
-      <p>January 1st, 2027</p>
-      <p>Barnum Hall</p>
-      <p>8:00 pm</p>
+    <?php
+    if ($result->num_rows > 0) {
+        while ($event = $result->fetch_assoc()) {
 
-      <h3>Example description</h3>
-    </div>
-    <div class="event">
-      <div class="event-header">
-        <h2>Example event</h2>
-        <a href="events.html" class="More">Register</a>
-      </div>
-    
-      <p>January 1st, 2027</p>
-      <p>Barnum Hall</p>
-      <p>8:00 pm</p>
+            $title = htmlspecialchars($event["title"], ENT_QUOTES, 'UTF-8');
+            $eventDate = htmlspecialchars($event["event_date"], ENT_QUOTES, 'UTF-8');
+            $description = htmlspecialchars($event["description"], ENT_QUOTES, 'UTF-8');
+            $capacity = intval($event["capacity"]);
+            $spotsLeft = intval($event["spots_left"]);
+            $location = htmlspecialchars($event["location"], ENT_QUOTES, 'UTF-8');
+            $eventId = intval($event["event_id"]);
+            $curr_date = date('Y-m-d H:i:s');
+            $eventDateString = strtotime($eventDate);
+            $curr_stamp = strtotime($curr_date);
+            if ($eventDateString < $curr_stamp) {
+              continue;
+            }
+?>
 
-      <h3>Example description</h3>
-    </div>
     <div class="event">
-      <div class="event-header">
-        <h2>Example event</h2>
-        <a href="events.html" class="More">Register</a>
-      </div>
-    
-      <p>January 1st, 2027</p>
-      <p>Barnum Hall</p>
-      <p>8:00 pm</p>
+        <div class="event-header">
+            <h2><?= $title ?></h2>
+            <a href="events.php?id=<?= $eventId ?>" class="More">Register</a>
+        </div>
 
-      <h3>Example description</h3>
-    </div>
-    <div class="event">
-      <div class="event-header">
-        <h2>Example event</h2>
-        <a href="events.html" class="More">Register</a>
-      </div>
-    
-      <p>January 1st, 2027</p>
-      <p>Barnum Hall</p>
-      <p>8:00 pm</p>
+        <p><?= $eventDate ?></p>
+        <p><?= $location ?></p>
+        <p>Capacity: <?= $capacity ?></p>
+        <p>Spots Remaining: <?= $spotsLeft ?></p>
 
-      <h3>Example description</h3>
+        <h3><?= $description ?></h3>
     </div>
+
+<?php
+        }
+    } else {
+        echo "<p>No upcoming events currently available.</p>";
+    }
+?>
       
     </div>
     </div>
