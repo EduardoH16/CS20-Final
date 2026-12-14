@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // logs in the new user, then redirects them to home page
                 $_SESSION['user_id'] = mysqli_insert_id($conn);
                 $_SESSION['first_name'] = $first;
-                header('Location: index.html');
+                header('Location: index.php');
                 exit;
             } catch (mysqli_sql_exception $ex) {
                 // 1062 = duplicate entry 
@@ -202,7 +202,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <!-- header -->
   <header class="site-header">
-    <p class="site-title"><a href="index.html">Barnum &amp; Noble</a></p>
+    <p class="site-title"><a href="index.php">Barnum &amp; Noble</a></p>
     <button class="menu-toggle" type="button">
       <span class="menu-toggle__bar"></span>
       <span class="menu-toggle__bar"></span>
@@ -270,7 +270,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-col">
-            <a href="index.html" class="logo" style="font-family: 'Poppins', 'Arial Black', sans-serif; font-weight: 900;">Barnum &amp; Noble</a>
+            <a href="index.php" class="logo" style="font-family: 'Poppins', 'Arial Black', sans-serif; font-weight: 900;">Barnum &amp; Noble</a>
             <p>An independent neighborhood bookstore in Medford with hand-picked new and used books, staff recommendations, and quiet corners to read in.</p>
         </div>
         <div class="footer-col">
