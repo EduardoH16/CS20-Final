@@ -13,6 +13,7 @@
     <title>Home</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="books.css">
     <script src="script.js" defer></script>
     <!-- internal style sheet -->
         <style>
@@ -93,6 +94,7 @@
             }
             .section2 {
                 padding-bottom: 80px;
+                background-color: #907e6c;
             }
         </style>
 </head>
@@ -117,36 +119,39 @@
     </div>
     <ul class="menu-list">
       <li><a href="index.html">Home</a></li>
-      <li><a href="browse.html">Browse Books</a></li>
-      <li><a href="events.html">Events</a></li>
-      <li><a href="cart.html">Cart</a></li>
+      <li><a href="browse.php">Browse Books</a></li>
+      <li><a href="events.php">Events</a></li>
+      <li><a href="cart.php">Cart</a></li>
       <li><a href="account.html">My Account</a></li>
       <li><a href="signup.html">Register/Login</a></li>
     </ul>
   </nav>
         <div class="hero">
-            <h1>L' éléphante</h1>
+            <h1>Barnum & Noble</h1>
         </div>
         <div class="section">
-            <h2> A Little Wonder in Every Bite </h2>
+            <h2> To Read or Not to Read... </h2>
             <p>
-                Our pastries are made fresh out of the oven every day. We strive to bring you
-                the highest quality baked goods, inspired by both French and local Bostonian baking techniques.
+                With the invention of modern tablets and smartphones, interest in reading is at an all time low. We believe that literature is an essential and irreplaceable art form and have made it our mission to keep it alive.
             </p>
         </div>
         <div class="section2">
-            <h2>Seasonal Specials</h2>
-            <div class="Products" id="seasonal-list">
-                
+            <h2>Featured Novels</h2>
+            <!-- featured.js fills this with the books marked featured in the database -->
+            <div class="books-page featured-books">
+                <div id="featured-books" class="book-grid">
+                    <p class="empty-state">Loading featured books...</p>
+                </div>
             </div>
+            <a href="browse.php" class="More">View more books</a>
         </div>
+        
         <div class="section3">
-            <h2>Hungry?</h2>
-            <a href="delivery.html" class="More">Order now!</a>
+            <h2>Thirsty for Knowledge?</h2>
+            <a href="browse.php" class="More">Click here to browse our collections</a>
         </div>
 
     </div>
-    
     <!-- footer (same on every page) -->
     <footer class="site-footer">
     <div class="footer-inner">
@@ -167,9 +172,9 @@
     <p class="copyright">&copy; <span id="year">2026</span> Barnum &amp; Noble</p>
     </footer>
         
-    <!-- for seasonal cards, card.js must load before menu.js -->
-    <script src="card.js"></script>
-    <script src="menu.js"></script>
+    <!-- for featured books, book_card.js must load before featured.js -->
+    <script src="book_card.js"></script>
+    <script src="featured.js"></script>
     
 </body>
 </html>

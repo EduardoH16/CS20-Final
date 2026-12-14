@@ -1,5 +1,6 @@
 /*
     CS20 Final Project: Barnum & Noble
+    Author: Natalie Arai
     book.js: on the book details page, gets edition details from the open library api and loads "More by this author" / "More in this genre" from the database
 */
 

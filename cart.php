@@ -1,5 +1,6 @@
 <?php
     // CS20 Final Project: Barnum & Noble
+    // Author: Natalie Arai
     // cart.php: the Cart page. The cart is kept in a PHP session: $_SESSION["cart"] is book_id => quantity.
 
     session_start();
@@ -125,7 +126,7 @@
 </head>
 <body>
   <header class="site-header">
-    <p class="site-title"><a href="index.html">Barnum &amp; Noble</a></p>
+    <p class="site-title"><a href="index.php">Barnum &amp; Noble</a></p>
     <button class="menu-toggle" type="button">
       <span class="menu-toggle__bar"></span>
       <span class="menu-toggle__bar"></span>
@@ -141,12 +142,12 @@
       <button class="menu-close" type="button">&times;</button>
     </div>
     <ul class="menu-list">
-      <li><a href="index.html">Home</a></li>
+      <li><a href="index.php">Home</a></li>
       <li><a href="browse.php">Browse Books</a></li>
-      <li><a href="events.html">Events</a></li>
+      <li><a href="events.php">Events</a></li>
       <li><a href="cart.php">Cart</a></li>
-      <li><a href="account.html">My Account</a></li>
-      <li><a href="signup.html">Register/Login</a></li>
+      <li><a href="account.php">My Account</a></li>
+      <?php include 'auth_link.php'; ?>
     </ul>
   </nav>
 
@@ -197,9 +198,9 @@
           ?>
           </tbody>
         </table>
+        <!-- changing a quantity submits the form right away -->
         <div class="cart-actions">
           <a href="browse.php" class="back-link">&larr; Keep browsing</a>
-          <button type="submit" class="btn btn-light">Update cart</button>
         </div>
       </form>
 
@@ -223,7 +224,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-col">
-        <a href="index.html" class="logo" style="font-family: 'Poppins', 'Arial Black', sans-serif; font-weight: 900;">Barnum &amp; Noble</a>
+        <a href="index.php" class="logo" style="font-family: 'Poppins', 'Arial Black', sans-serif; font-weight: 900;">Barnum &amp; Noble</a>
         <p>An independent neighborhood bookstore in Medford with hand-picked new and used books, staff recommendations, and quiet corners to read in.</p>
       </div>
       <div class="footer-col">
