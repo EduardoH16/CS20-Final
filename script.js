@@ -30,8 +30,8 @@ document.addEventListener("DOMContentLoaded", () => {
   overlay.addEventListener("click", closeMenu);
   if (closeButton) closeButton.addEventListener("click", closeMenu);
 
-  // the file name of the page that's open (the site's main address counts as index.html)
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  // the file name of the page that's open (the site's main address counts as index.php)
+  const currentPage = window.location.pathname.split("/").pop() || "index.php";
 
   panel.querySelectorAll(".menu-list a").forEach((link) => {
     // closes menu when a tab on the menu is clicked

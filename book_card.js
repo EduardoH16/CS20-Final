@@ -1,5 +1,6 @@
 /*
     CS20 Final Project: Barnum & Noble
+    Author: Natalie Arai
     book_card.js: builds the card for one book 
 */
 
@@ -29,7 +30,11 @@ function createBookCard(book) {
     card += "<a class='book-card-link' href='book.php?id=" + book.book_id + "'>";
     card += coverHtml(book, "M");
     card += "<div class='book-card-body'>";
+    card += "<div class='card-tags'>";
     card += "<span class='tag'>" + (book.type == "textbook" ? "Textbook" : "Casual reading") + "</span>";
+    if (book.featured == 1)
+        card += "<span class='tag featured'>Featured</span>";
+    card += "</div>";
     card += "<h3>" + escapeText(book.title) + "</h3>";
     card += "<p class='author'>" + escapeText(book.author) + "</p>";
     card += "<span class='price'>$" + Number(book.price).toFixed(2) + "</span>";

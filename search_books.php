@@ -1,5 +1,6 @@
 <?php
     // CS20 Final Project: Barnum & Noble
+    // Author: Natalie Arai
     // search_books.php: returns books from the database as JSON
     include 'db.php';
 
@@ -23,8 +24,12 @@
         $otherAuthor = $conn->real_escape_string($_GET["exclude_author"]);
         $where[] = "author <> '$otherAuthor'";
     }
+    // only the books marked as featured for the home page
+    if (isset($_GET["featured"]) && $_GET["featured"] == "1") {
+        $where[] = "featured = 1";
+    }
 
-    $sql = "SELECT book_id, isbn, title, author, genre, type, price, stock FROM books";
+    $sql = "SELECT book_id, isbn, title, author, genre, type, price, stock, featured FROM books";
     if (count($where) > 0)
         $sql .= " WHERE " . implode(" AND ", $where);
     $sql .= " ORDER BY title";
