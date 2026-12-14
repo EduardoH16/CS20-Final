@@ -1,7 +1,7 @@
 <!--
     Author: Ishaan Srivastava
     CS20 Final Project: Barnum & Noble
-    index.html - builds the home page
+    index.php - builds the home page
 -->
 
 <!DOCTYPE html>
@@ -13,6 +13,7 @@
     <title>Home</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="books.css">
     <script src="script.js" defer></script>
     <!-- internal style sheet -->
         <style>
@@ -101,7 +102,7 @@
     <div class="wrapper">
         <!-- header -->
   <header class="site-header">
-    <p class="site-title"><a href="index.html">Barnum & Noble</a></p>
+    <p class="site-title"><a href="index.php">Barnum & Noble</a></p>
     <button class="menu-toggle" type="button">
       <span class="menu-toggle__bar"></span>
       <span class="menu-toggle__bar"></span>
@@ -117,10 +118,10 @@
       <button class="menu-close" type="button">&times;</button>
     </div>
     <ul class="menu-list">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="browse.html">Browse Books</a></li>
-      <li><a href="events.html">Events</a></li>
-      <li><a href="cart.html">Cart</a></li>
+      <li><a href="index.php">Home</a></li>
+      <li><a href="browse.php">Browse Books</a></li>
+      <li><a href="events.php">Events</a></li>
+      <li><a href="cart.php">Cart</a></li>
       <li><a href="account.html">My Account</a></li>
       <li><a href="signup.html">Register/Login</a></li>
     </ul>
@@ -136,6 +137,7 @@
         </div>
         <div class="section2">
             <h2>Featured Novels</h2>
+<<<<<<< HEAD:index.html
             <!-- <div class="Products" id="seasonal-list"> -->
             <div><h2>coming soon!</h2></div>
                 
@@ -144,6 +146,20 @@
         <div class="section3">
             <h2>Thirsty for Knowledge?</h2>
             <a href="browse.html" class="More">Click here to browse our collections</a>
+=======
+            <!-- featured.js fills this with the books marked featured in the database -->
+            <div class="books-page featured-books">
+                <div id="featured-books" class="book-grid">
+                    <p class="empty-state">Loading featured books...</p>
+                </div>
+            </div>
+            <a href="browse.php" class="More">View more books</a>
+        </div>
+        
+        <div class="section3">
+            <h2>Thirsty for Knowledge?</h2>
+            <a href="browse.php" class="More">Click here to browse our collections</a>
+>>>>>>> 20a674490acb9dde7ed193c9dae6e89a52f98e61:index.php
         </div>
 
     </div>
@@ -151,7 +167,7 @@
     <footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-col">
-            <a href="index.html" class="logo" style="font-family: 'Poppins', 'Arial Black', sans-serif; font-weight: 900;">Barnum &amp; Noble</a>
+            <a href="index.php" class="logo" style="font-family: 'Poppins', 'Arial Black', sans-serif; font-weight: 900;">Barnum &amp; Noble</a>
             <p>An independent neighborhood bookstore in Medford with hand-picked new and used books, staff recommendations, and quiet corners to read in.</p>
         </div>
         <div class="footer-col">
@@ -167,9 +183,9 @@
     <p class="copyright">&copy; <span id="year">2026</span> Barnum &amp; Noble</p>
     </footer>
         
-    <!-- for seasonal cards, card.js must load before menu.js -->
-    <script src="card.js"></script>
-    <script src="menu.js"></script>
+    <!-- for featured books, book_card.js must load before featured.js -->
+    <script src="book_card.js"></script>
+    <script src="featured.js"></script>
     
 </body>
 </html>

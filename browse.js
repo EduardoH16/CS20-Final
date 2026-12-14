@@ -1,4 +1,5 @@
 /*  CS20 Final Project: Barnum & Noble
+ *  Author: Natalie Arai
  *  browse.js: loads books from search_books.php and recs book from the same genre when nothing matches
  */
 
