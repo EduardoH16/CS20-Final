@@ -36,7 +36,7 @@
             }
             /* menu cards built by card.js */
             .card-grid {
-                display: flex; 
+                display: flex;
                 flex-wrap: wrap;
                 justify-content: center;
             }
@@ -137,16 +137,6 @@
         </div>
         <div class="section2">
             <h2>Featured Novels</h2>
-<<<<<<< HEAD:index.html
-            <!-- <div class="Products" id="seasonal-list"> -->
-            <div><h2>coming soon!</h2></div>
-                
-            </div>
-        
-        <div class="section3">
-            <h2>Thirsty for Knowledge?</h2>
-            <a href="browse.html" class="More">Click here to browse our collections</a>
-=======
             <!-- featured.js fills this with the books marked featured in the database -->
             <div class="books-page featured-books">
                 <div id="featured-books" class="book-grid">
@@ -155,11 +145,10 @@
             </div>
             <a href="browse.php" class="More">View more books</a>
         </div>
-        
+
         <div class="section3">
             <h2>Thirsty for Knowledge?</h2>
             <a href="browse.php" class="More">Click here to browse our collections</a>
->>>>>>> 20a674490acb9dde7ed193c9dae6e89a52f98e61:index.php
         </div>
 
     </div>
@@ -182,10 +171,10 @@
     </div>
     <p class="copyright">&copy; <span id="year">2026</span> Barnum &amp; Noble</p>
     </footer>
-        
+
     <!-- for featured books, book_card.js must load before featured.js -->
     <script src="book_card.js"></script>
     <script src="featured.js"></script>
-    
+
 </body>
 </html>
