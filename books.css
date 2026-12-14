@@ -1,5 +1,6 @@
 /*
     CS20 Final Project: Barnum & Noble
+    Author: Natalie Arai
     books.css: styles for the Browse Books, Book Details and Cart pages
 */
 
@@ -308,6 +309,19 @@ body {
   color: var(--off-white);
   background-color: var(--light-blue);
   border-radius: 999px;
+}
+
+/* row of tags on a book card */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* featured books (set in the database) */
+.tag.featured {
+  color: var(--off-white);
+  background-color: var(--smoky-rose);
 }
 
 .tag.genre {
@@ -696,4 +710,47 @@ body {
   .order-summary {
     padding: 20px 16px;
   }
+}
+
+/* featured books section on the home page */
+.featured-books {
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+/* featured books: two rows of three */
+.featured-books .book-grid {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.featured-books .book-card {
+  text-align: left;
+}
+
+.featured-books .empty-state {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+  .featured-books .book-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* search button lines up with the search box and is the same height */
+.search-form {
+  align-items: flex-end;
+}
+
+.browse-controls input[type="search"],
+.search-form .btn {
+  height: 46px;
+  box-sizing: border-box;
+}
+
+.search-form .btn {
+  padding-top: 0;
+  padding-bottom: 0;
 }

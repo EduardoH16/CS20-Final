@@ -12,7 +12,8 @@ CREATE TABLE books (
     type VARCHAR(20) NOT NULL, -- either textbook or casual
     price DECIMAL(6, 2) NOT NULL,
     description TEXT,
-    stock INT NOT NULL DEFAULT 0 -- copis in the store
+    stock INT NOT NULL DEFAULT 0, -- copis in the store
+    featured TINYINT(1) NOT NULL DEFAULT 0 -- 1 means it should be shown in the featured books section of the home page
 );
 
 -- members: accounts (register/log in)
@@ -99,6 +100,10 @@ INSERT INTO books (book_id, isbn, title, author, genre, type, price, description
 (22, '9781285741550', 'Calculus: Early Transcendentals', 'James Stewart', 'Mathematics', 'textbook', 119.99, 'The widely used calculus textbook (8th edition).', 4),
 (23, '9780134093413', 'Campbell Biology', 'Lisa A. Urry', 'Biology', 'textbook', 129.99, 'An introduction to biology for science majors (11th edition).', 2),
 (24, '9781305585126', 'Principles of Economics', 'N. Gregory Mankiw', 'Economics', 'textbook', 99.99, 'An introduction to micro- and macroeconomics (8th edition).', 3);
+
+-- books featured on the home page (can change this through phpMyAdin)
+UPDATE books SET featured = 1
+WHERE title IN ('The Hobbit', 'Harry Potter and the Sorcerer''s Stone', 'Pride and Prejudice', 'The Hunger Games', 'Dune', 'Educated');
 
 INSERT INTO events (event_id, title, event_date, description, book_id, capacity, spots_left) VALUES
 (1, 'Fantasy Night: The Hobbit Read-Along', '2026-12-18 18:30:00', 'Snacks, maps, and a group reading of our favorite chapters.', 6, 20, 20),
