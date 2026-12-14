@@ -66,6 +66,28 @@ body.menu-open {
   border-radius: 4px;
 }
 
+/* logo */
+.site-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px; /* space between text and logo */
+}
+
+.site-title a::after {
+  content: "";
+  flex-shrink: 0;
+  position: relative;
+  top: -5px; 
+  height: calc(var(--header-height) - 16px); /* fits inside the header */
+  aspect-ratio: 1 / 1; 
+  background: url("images/barnum-noblelogo.png") center / contain no-repeat;
+  transition: transform 0.2s ease;
+}
+
+.site-title a:hover::after {
+  transform: scale(1.08);
+}
+
 /* closed hamburger menu styling */
 
 .menu-toggle {
