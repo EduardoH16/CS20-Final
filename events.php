@@ -37,31 +37,82 @@
       color: var(--dusty-taupe);
       background-color: #ffffff;
     }
-    .event {
-      background-color: var(--dusty-taupe);
-      padding-left: 10px;
-      padding-right: 10px;
-      padding-bottom: 15px;
-      height: 80%;
-      padding-bottom: 10px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-      margin-top: 20px;
+    /* centers caads */
+    .section4 {
+      max-width: 820px;
+      min-height: 0;
+      margin: 0 auto 48px;
+      background-color: transparent;
     }
+    /* light brown cards */
+    .event {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+      margin: 0 0 20px;
+      padding: 22px 26px;
+      text-align: left;
+      background-color: #efe7df;           /* a light version of the dusty taupe */
+      border: 2px solid var(--dusty-taupe);
+      border-radius: 12px;
+    }
+    /* title and register buttons */
     .event-header {
+      grid-column: 1 / -1;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      padding: 0 25px;
+      gap: 12px;
+      padding: 0 0 10px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--dusty-taupe);
     }
-
-    .event-header h2 {
+    .section4 .event-header h2 {
       margin: 0;
-      padding-top: 15px;
+      padding: 0;
+      font-family: "Times New Roman", Times, serif;
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      color: var(--stone-brown);
     }
-
+    /* date, location, capacity, spots */
+    .section4 .event p {
+      margin: 0;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.05rem;
+      color: var(--stone-brown);
+    }
+    /* labels in front of the date and location */
+    .section4 .event p:nth-of-type(1)::before {
+      content: "When: ";
+      font-weight: 700;
+    }
+    .section4 .event p:nth-of-type(2)::before {
+      content: "Where: ";
+      font-weight: 700;
+    }
+    /* description across the bottom */
+    .section4 .event h3 {
+      grid-column: 1 / -1;
+      margin: 8px 0 0;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--stone-brown);
+    }
     .event-header .More {
-      margin-top: 15px;
+      margin: 0;   
+      padding: 8px 18px;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+    /* phones: one column */
+    @media (max-width: 600px) {
+      .event {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
     }
     /* @media (max-width: 738px) {
       .event {
@@ -133,7 +184,7 @@
             <a href="events.php?id=<?= $eventId ?>" class="More">Register</a>
         </div>
 
-        <p><?= $eventDate ?></p>
+        <p><?= date('l, F jS \a\t g:i a', strtotime($eventDate)) ?></p>
         <p><?= $location ?></p>
         <p>Capacity: <?= $capacity ?></p>
         <p>Spots Remaining: <?= $spotsLeft ?></p>
