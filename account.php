@@ -19,7 +19,7 @@ if (isset($_SESSION['user_id'])) {
 
     // gets the events that the user has RSVPd for
     if ($member) {
-        $result = mysqli_query($conn, "SELECT e.title, e.event_date, e.description
+        $result = mysqli_query($conn, "SELECT e.title, e.event_date, e.description, e.location
                                        FROM event_rsvps r
                                        JOIN events e ON e.event_id = r.event_id
                                        WHERE r.member_id = $id
@@ -110,37 +110,70 @@ if (isset($_SESSION['user_id'])) {
 
     /* RSVPd events */
     .event {
-      background-color: var(--dusty-taupe);
-      color: var(--off-white);
-      padding-left: 10px;
-      padding-right: 10px;
-      padding-bottom: 10px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-      margin-top: 20px;
-    }
-
-    .event:first-of-type {
-      margin-top: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+      margin: 0 0 20px;
+      padding: 22px 26px;
+      text-align: left;
+      background-color: #efe7df;
+      border: 2px solid var(--dusty-taupe);
+      border-radius: 12px;
     }
 
     .event-header {
+      grid-column: 1 / -1;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      padding: 0 25px;
+      gap: 12px;
+      padding: 0 0 10px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--dusty-taupe);
     }
 
     .event-header h2 {
       margin: 0;
-      padding-top: 15px;
-      color: var(--off-white);
+      padding: 0;
+      font-family: "Times New Roman", Times, serif;
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      color: var(--stone-brown);
     }
 
-    .event p,
+    .event p {
+      margin: 0;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.05rem;
+      color: var(--stone-brown);
+    }
+
+    .event p:nth-of-type(1)::before {
+      content: "When: ";
+      font-weight: 700;
+    }
+
+    .event p:nth-of-type(2)::before {
+      content: "Where: ";
+      font-weight: 700;
+    }
+
     .event h3 {
-      padding: 0 25px;
-      color: var(--off-white);
+      grid-column: 1 / -1;
+      margin: 8px 0 0;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--stone-brown);
+    }
+
+    /* phones: one column */
+    @media (max-width: 600px) {
+      .event {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
     }
 
     .no-events {
@@ -251,8 +284,8 @@ if (isset($_SESSION['user_id'])) {
               <h2><?= htmlspecialchars($event['title']) ?></h2>
             </div>
 
-            <p><?= date('F jS, Y', strtotime($event['event_date'])) ?></p>
-            <p><?= date('g:i a', strtotime($event['event_date'])) ?></p>
+            <p><?= date('l, F jS \a\t g:i a', strtotime($event['event_date'])) ?></p>
+            <p><?= htmlspecialchars($event['location']) ?></p>
 
             <?php if (!empty($event['description'])): ?>
               <h3><?= htmlspecialchars($event['description']) ?></h3>
