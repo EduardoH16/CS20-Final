@@ -260,7 +260,7 @@ if (isset($_SESSION['user_id'])) {
           </div>
         <?php endforeach; ?>
       <?php else: ?>
-        <p class="no-events">You haven't RSVPd to any events yet. <a href="events.html">Browse events</a></p>
+        <p class="no-events">You haven't RSVPd to any events yet. <a href="events.php">Browse events</a></p>
       <?php endif; ?>
     </div>
   </main>
