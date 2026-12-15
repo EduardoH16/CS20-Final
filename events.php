@@ -2,8 +2,50 @@
     session_start();
     include 'db.php';
 
-// Outputs e.g. 2026-12-13
-    
+    $loggedIn = isset($_SESSION['user_id']);
+    $needLogin = false;
+
+    // the Register button links to events.php?register=<event id>
+    if (isset($_GET['register'])) {
+        if (!$loggedIn) {
+            // not logged in: show the "must be logged in" screen instead of the events
+            $needLogin = true;
+        } else {
+            $memberId = intval($_SESSION['user_id']);
+            $registerId = intval($_GET['register']);
+
+            $check = $conn->query("SELECT title, spots_left FROM events WHERE event_id = $registerId");
+            $target = $check ? $check->fetch_assoc() : null;
+
+            if (!$target) {
+                $_SESSION['flash'] = "Sorry, we couldn't find that event.";
+            } else {
+                $already = $conn->query("SELECT 1 FROM event_rsvps WHERE member_id = $memberId AND event_id = $registerId");
+
+                if ($already && $already->num_rows > 0) {
+                    $_SESSION['flash'] = "You're already registered for " . $target['title'] . ".";
+                } else if (intval($target['spots_left']) <= 0) {
+                    $_SESSION['flash'] = "Sorry, " . $target['title'] . " is full.";
+                } else {
+                    // add the RSVP (shows up on My Account) and use up one spot
+                    $conn->query("INSERT INTO event_rsvps (member_id, event_id) VALUES ($memberId, $registerId)");
+                    $conn->query("UPDATE events SET spots_left = spots_left - 1 WHERE event_id = $registerId");
+                    $_SESSION['flash'] = "You're registered for " . $target['title'] . "!";
+                }
+            }
+
+            // go back to the events page so refreshing doesn't register again
+            header('Location: events.php');
+            exit;
+        }
+    }
+
+    // message for the alert() popup (set above, shown after the redirect)
+    $flash = null;
+    if (isset($_SESSION['flash'])) {
+        $flash = $_SESSION['flash'];
+        unset($_SESSION['flash']);
+    }
 
     $result = $conn->query("SELECT * FROM events ORDER BY event_date ASC");
 
@@ -123,6 +165,42 @@
         flex-order: 1;
       }
     } */
+    /* shown when someone who isn't logged in clicks Register */
+    .login-required {
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    .login-required p {
+      margin: 0;
+      font-size: clamp(1.25rem, 3.5vw, 1.75rem);
+      font-weight: 700;
+      color: var(--dusty-taupe);
+    }
+
+    .signup-button {
+      padding: 14px 28px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dusty-taupe);
+      background-color: var(--celadon);
+      border: 2px solid var(--dusty-taupe);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .signup-button:hover,
+    .signup-button:focus-visible {
+      background-color: var(--light-blue);
+    }
   </style>
 </head>
 
@@ -154,6 +232,12 @@
     </ul>
   </nav>
 
+  <?php if ($needLogin): ?>
+  <main class="login-required">
+    <p>Must be logged in to register for an event.</p>
+    <a href="signup.php"><button type="button" class="signup-button">Sign Up / Log In</button></a>
+  </main>
+  <?php else: ?>
   <main class="signup-page">
     <div class="wrapper">
     <h1>Events</h1>
@@ -181,7 +265,7 @@
     <div class="event">
         <div class="event-header">
             <h2><?= $title ?></h2>
-            <a href="events.php?id=<?= $eventId ?>" class="More">Register</a>
+            <a href="events.php?register=<?= $eventId ?>" class="More">Register</a>
         </div>
 
         <p><?= date('l, F jS \a\t g:i a', strtotime($eventDate)) ?></p>
@@ -203,6 +287,7 @@
     </div>
     
   </main>
+  <?php endif; ?>
 
   <!-- footer (same on every page) -->
     <footer class="site-footer">
@@ -223,5 +308,11 @@
     </div>
     <p class="copyright">&copy; <span id="year">2026</span> Barnum &amp; Noble</p>
     </footer>
+
+  <?php if ($flash !== null): ?>
+  <script>
+    alert(<?= json_encode($flash, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
+  </script>
+  <?php endif; ?>
 </body>
 </html>
